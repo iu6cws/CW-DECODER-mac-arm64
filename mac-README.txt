@@ -31,6 +31,22 @@ Use
   Decoder.
 - Click the waterfall to switch to another station, scroll to fine-tune.
 - Pileup mode decodes several signals at once. Engine: WASM or WebGPU.
+  In Pile-up the Window menu sets the waterfall speed (8-24 s).
+- Decoded text: size and colour (9 colours) in Settings > Appearance,
+  separate for Normal and Pile-up.
+
+CW keyer (e.g. Yaesu FTDX101MP)
+- In the radio: PC KEYING = DTR and BK-IN on.
+- Settings > CW keyer: USB "Standard" port (the "Enhanced" one stays with
+  MacLoggerDX), line DTR, Connect.
+- F1-F6 messages with {MYCALL} {CALL} {RST} {NR}; type and Enter to send,
+  Esc stops. Click a callsign = {CALL} field.
+
+MacLoggerDX
+- In MacLoggerDX: Preferences > Station > UDP Broadcast (port 9932).
+- On first use allow CW DECODER to control MacLoggerDX.
+- Frequency in the top bar; the callsign opens in MacLoggerDX by itself;
+  "Log QSO" (or Cmd+L) logs the contact with RST and note.
 
 Everything runs locally, with no network.
 

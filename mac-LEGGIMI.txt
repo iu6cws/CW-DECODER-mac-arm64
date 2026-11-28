@@ -32,6 +32,22 @@ Uso
 - Clic sul waterfall per passare a un'altra stazione, rotella per la
   regolazione fine.
 - Modalita' Pileup: decodifica piu' segnali insieme. Motore: WASM o WebGPU.
+  In Pile-up il menu Finestra regola la velocita' della cascata (8-24 s).
+- Testo decodificato: dimensione e colore (9 colori) in Impostazioni >
+  Aspetto, separati per Normale e Pile-up.
+
+Keyer CW (es. Yaesu FTDX101MP)
+- Nella radio: PC KEYING = DTR e BK-IN acceso.
+- Impostazioni > Keyer CW: porta USB "Standard" (la "Enhanced" resta a
+  MacLoggerDX), linea DTR, Collega.
+- F1-F6 messaggi con {MYCALL} {CALL} {RST} {NR}; scrivi e Invio per
+  trasmettere, Esc ferma. Clic su un nominativo = campo {CALL}.
+
+MacLoggerDX
+- In MacLoggerDX: Preferenze > Station > UDP Broadcast (porta 9932).
+- Al primo uso consenti a CW DECODER di controllare MacLoggerDX.
+- Frequenza in alto; il nominativo si apre da solo in MacLoggerDX;
+  "Log QSO" (o Cmd+L) registra il collegamento con RST e nota.
 
 Tutto gira in locale, senza rete.
 
