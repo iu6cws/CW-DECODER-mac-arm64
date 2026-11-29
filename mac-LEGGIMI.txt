@@ -31,6 +31,10 @@ Uso
   Decoder.
 - Clic sul waterfall per passare a un'altra stazione, rotella per la
   regolazione fine.
+- Modello decoder (Impostazioni > Decoder): Originale DeepCW oppure
+  Contest (riallenato IU6CWS su contest CW simulati: pile-up, flutter,
+  QSB, chirp). Provali entrambi in aria e tieni quello che copia meglio.
+- Larghezza banda: anche 50 e 75 Hz, utili nei pile-up.
 - Modalita' Pileup: decodifica piu' segnali insieme. Motore: WASM o WebGPU.
   In Pile-up il menu Finestra regola la velocita' della cascata (8-24 s).
 - Testo decodificato: dimensione e colore (9 colori) in Impostazioni >
