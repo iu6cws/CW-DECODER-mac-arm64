@@ -11,7 +11,7 @@ Built by IU6CWS (Damian), JN72ib.
 
 ![CW DECODER main window](docs/screenshot.png)
 
-*Main window: waterfall with decoding passband, live decoded line, decoded text with callsigns highlighted, and the Settings panel (audio input/output, HamNoise, decoder, appearance).*
+*Main window (1.5.0) decoding the simulated II9P contest with the **Contest** model and a 50 Hz passband: waterfall, live decoded line, decoded text with callsigns highlighted, and the Settings panel with the new **Decoder model** option.*
 
 ---
 
