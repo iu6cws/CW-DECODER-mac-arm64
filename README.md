@@ -15,6 +15,23 @@ Built by IU6CWS (Damian), JN72ib.
 
 ---
 
+## What's new in 1.5.0
+
+- **Retrained decoder model for contests.** *Settings › Decoder model* switches between:
+  - **Original DeepCW**, the model by e04 (default);
+  - **Contest (retrained IU6CWS)**, the same network fine-tuned on simulated CW: contests and pile-ups, polar flutter, deep QSB, chirp, drift, QRN, nearby stations, 16–45 WPM, plus plain QSO text so ordinary CW is not forgotten.
+- **50 Hz and 75 Hz passbands** added to *Bandwidth* (default still 150 Hz). In a simulated pile-up a 50 Hz passband copied 79 of 117 transmissions exactly, against 68 at 150 Hz, and coped with AFC errors up to about 15 Hz.
+- **Training and test tools** in the source archive (`training/`): a corrected contest simulator that writes audio plus an exact transcript, a benchmark that runs the app's own decoding steps, and the fine-tuning script.
+
+Measured on simulated audio never used in training (one II9P scenario and four random contests, 50 Hz passband):
+
+| | Single transmissions copied exactly | Character error rate | Overlapping pile-up calls copied exactly |
+|---|---|---|---|
+| Original DeepCW | 283 / 334 | 4.6 % | 73 / 174 |
+| Contest (retrained) | 293 / 334 | 3.2 % | 75 / 174 |
+
+On clean, strong CW both models copied 195 of 200 test clips exactly, so the retrained model does not lose accuracy there. The biggest gain is on stations with polar flutter. These figures come from simulated audio: try both models on the air and keep the one that copies better for you.
+
 ## What's new in 1.4.6
 
 - **CW keyer** from the computer keyboard. It keys the radio by raising the DTR (or RTS) line of a serial port, so on the FTDX101MP it uses the USB **Standard** port and leaves the CAT (Enhanced) port to your logger. It has:
@@ -58,6 +75,7 @@ Measured on a recorded QSO with QRM at 610 and 870 Hz, fed to the app as its aud
 - **MacLoggerDX**: frequency in the top bar, automatic callsign lookup, one-click **Log QSO** with RST and note
 - Interactive **waterfall**: click to move the decoding passband, scroll to fine-tune
 - **Pileup mode** to decode several signals at the same time, with adjustable waterfall speed
+- Choice of decoder model: **Original DeepCW** or **Contest** (retrained on simulated contest CW)
 - Choice of inference engine: **WASM** or **WebGPU**
 - Modern dark UI with a large area for decoded text
   - **A- / A+** and **9 colours** for the decoded text (*Settings › Appearance*)
@@ -131,6 +149,7 @@ CW DECODER.app/
     ├── preload.js     Bridge for the language setting
     ├── package.json
     ├── web/           DeepCW + HamNoise web app (models, WASM, worklets)
+    │   └── models/en_contest/   retrained Contest model
     ├── LICENSE-DeepCW.txt
     └── LICENSE-HamNoise.txt
 mac-README.txt         Quick guide (English)

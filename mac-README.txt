@@ -30,6 +30,10 @@ Use
   passband onto it (150 Hz) and follows it. Turn it off in Settings >
   Decoder.
 - Click the waterfall to switch to another station, scroll to fine-tune.
+- Decoder model (Settings > Decoder): Original DeepCW or Contest
+  (retrained by IU6CWS on simulated contest CW: pile-ups, flutter, QSB,
+  chirp). Try both on the air and keep the one that copies better.
+- Bandwidth: 50 and 75 Hz are also available, useful in pile-ups.
 - Pileup mode decodes several signals at once. Engine: WASM or WebGPU.
   In Pile-up the Window menu sets the waterfall speed (8-24 s).
 - Decoded text: size and colour (9 colours) in Settings > Appearance,
