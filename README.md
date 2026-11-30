@@ -1,6 +1,6 @@
-# CW DECODER for macOS (Apple Silicon)
+# CW DECODER for macOS (Apple Silicon) and Windows (x64)
 
-**CW DECODER** is a desktop app for Mac computers with Apple Silicon (M1–M4) that decodes Morse code (CW) in real time from your radio's USB audio interface. It combines two open-source projects by e04:
+**CW DECODER** is a desktop app for Mac computers with Apple Silicon (M1–M4) and for 64-bit Windows 10/11 PCs that decodes Morse code (CW) in real time from your radio's USB audio interface. It combines two open-source projects by e04:
 
 - **[DeepCW](https://github.com/e04/web-deep-cw-decoder)** – a neural-network CW decoder
 - **[HamNoise](https://github.com/e04/HamNoise)** – a neural-network noise reduction filter for amateur radio audio
@@ -13,7 +13,39 @@ Built by IU6CWS (Damian), JN72ib.
 
 *Main window: waterfall with decoding passband, live decoded line, decoded text with callsigns highlighted, and the Settings panel (audio input/output, HamNoise, decoder, appearance).*
 
+## Download
+
+Get the app from [Releases](https://github.com/iu6cws/CW-DECODER-mac-arm64/releases):
+
+- **Windows 10/11 (64-bit):** `CW-DECODER-1.6.1-win-x64.zip` from [v1.6.1](https://github.com/iu6cws/CW-DECODER-mac-arm64/releases/tag/v1.6.1). Portable: extract the `CW DECODER-win32-x64` folder and run `CW DECODER.exe`. See [win-README.txt](win-README.txt) / [win-LEGGIMI.txt](win-LEGGIMI.txt).
+- **macOS Apple Silicon:** `CW-DECODER-mac-arm64.zip` from [v1.5.0](https://github.com/iu6cws/CW-DECODER-mac-arm64/releases/tag/v1.5.0). See [mac-README.txt](mac-README.txt) / [mac-LEGGIMI.txt](mac-LEGGIMI.txt).
+
 ---
+
+## What's new in 1.6.1 (Windows)
+
+- **Windows build named CW DECODER**, like the Mac one. Settings from earlier Windows "DeepCW" builds are kept.
+- **Logging program integration over UDP** (*Settings › Logging program*), the Windows counterpart of the MacLoggerDX link:
+  - presets for **Log4OM 2**, **HRD Logbook**, **N1MM Logger+** and **Other (UDP)**, with IP address and ports editable (also across the LAN);
+  - **Log QSO** (or Ctrl+L) sends the contact as an **ADIF** record over UDP (or as a WSJT-X "Logged ADIF" message): UTC date/time, frequency, band, CW, RST sent/received, note and your callsign;
+  - **radio frequency** in the top bar from N1MM-style `RadioInfo` packets (port 12060) sent by N1MM Logger+, DXLab Commander, Logger32 and others;
+  - **Log4OM Remote control** (port 2241): frequency, the typed callsign goes straight into Log4OM's entry window, and the app shows whether the station is already in your log (on this band, in CW);
+  - a **Test connection** button.
+- **Clear audio-input errors:** if Windows blocks the microphone or another program holds the USB audio interface, the reason is shown next to Start/Stop instead of nothing happening. Errors are also written to `%APPDATA%\DeepCW\cw-decoder.log`.
+
+Logger setup (defaults):
+
+| Program | Where | Setting |
+|---|---|---|
+| Log4OM 2 | Settings › Program Configuration › Software integration › Connections | UDP inbound `ADIF_MESSAGE` on port 2234; Remote control on port 2241 |
+| HRD Logbook | Tools › Configure › QSO Forwarding | UDP Receive on port 2333, pick the target log |
+| N1MM Logger+ | Config › Configure Ports › Broadcast Data | Radio → 127.0.0.1:12060; QSOs as ADIF on port 2333 |
+
+If decoding does not start on Windows, check *Settings › Privacy & security › Microphone* ("Let desktop apps access your microphone") and, in the Sound control panel, untick "Allow applications to take exclusive control" on the radio's USB audio interface.
+
+![CW DECODER on Windows: decoding and the Logging program panel](docs/screenshot-windows-logger.png)
+
+*Decoding the II9P contest recording, with the Logging program panel (Log4OM preset) in Settings.*
 
 ## What's new in 1.5.0
 
