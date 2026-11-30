@@ -1,0 +1,70 @@
+CW DECODER per Windows (64 bit) - versione 1.6.1
+IU6CWS - basato su DeepCW + HamNoise
+================================================
+
+Installazione
+1. Estrai tutta la cartella "CW DECODER-win32-x64" dove preferisci
+   (per esempio in Documenti). Non serve installare nulla.
+2. Avvia "CW DECODER.exe". L'app non ha una firma digitale, quindi al
+   primo avvio Windows SmartScreen puo' mostrare "PC protetto da Windows":
+   premi "Ulteriori informazioni" e poi "Esegui comunque".
+   Windows Firewall puo' chiedere il permesso di rete: consenti "Reti
+   private", serve per parlare con il programma di log via UDP.
+3. Se non compare nessun ingresso audio, controlla in
+   Impostazioni > Privacy e sicurezza > Microfono che sia attivo
+   "Consenti alle app desktop di accedere al microfono".
+Le impostazioni delle versioni "DeepCW" precedenti restano valide.
+
+Uso
+- Avvia, poi in Impostazioni scegli in "Ingresso" la scheda audio USB
+  della radio e in "Uscita ascolto" cuffie/altoparlanti.
+- Riduzione rumore (HamNoise): Spenta / Solo ascolto / Ascolto + decoder.
+- Modello decoder: Originale DeepCW oppure Contest (riallenato IU6CWS).
+- Clic sul waterfall per spostare la banda, rotella per la regolazione
+  fine. AFC aggancia e segue il segnale. Pile-up decodifica piu' segnali.
+- Keyer CW: porta seriale della radio (FTDX101MP: porta USB "Standard",
+  menu PC KEYING = DTR, BK-IN acceso). F1-F6 messaggi, Invio trasmette,
+  Esc ferma.
+- Lingua: Italiano o English, da Impostazioni > Aspetto o dal menu Lingua.
+
+Programma di log (Impostazioni > Programma di log)
+Tutto via UDP, sullo stesso PC (127.0.0.1) o in rete locale.
+- Frequenza in alto: l'app ascolta i pacchetti "RadioInfo" in stile N1MM
+  (porta 12060) mandati da N1MM Logger+, DXLab Commander, Logger32 e altri.
+  Con Log4OM la chiede direttamente alla "Remote control".
+- Scrivendo un nominativo valido, Log4OM lo riceve nella finestra di
+  inserimento e l'app mostra se e' gia' nel log.
+- "Log QSO" (o Ctrl+L) manda il QSO in ADIF con data/ora UTC, frequenza,
+  banda, CW, rapporti inviato/ricevuto, note e il tuo nominativo.
+
+Log4OM 2
+  Impostazioni > Configurazione programma > Connessioni software > Connessioni:
+  - UDP inbound: aggiungi una connessione ADIF_MESSAGE sulla porta 2234
+  - Remote control: abilitala sulla porta 2241
+  (se usi gia' altre porte, mettile uguali nell'app)
+HRD Logbook
+  Tools > Configure > QSO Forwarding > UDP Receive: porta 2333, scegli il
+  log di destinazione.
+N1MM Logger+
+  QSO ADIF sulla porta 2333. Frequenza: Config > Configure Ports >
+  Broadcast Data > Radio, indirizzo 127.0.0.1:12060.
+Altro (UDP)
+  ADIF via UDP oppure formato WSJT-X "Logged ADIF" sulla porta che vuoi:
+  per Wavelog, GridTracker, UcxLog e programmi che leggono WSJT-X.
+"Prova collegamento" verifica la risposta di Log4OM e se arriva la frequenza.
+
+Se la decodifica non parte
+- Guarda il messaggio in alto accanto ad Avvia/Ferma: ora dice perche'
+  (microfono negato da Windows, scheda audio occupata, nessun ingresso).
+- Windows: Impostazioni > Privacy e sicurezza > Microfono: attiva
+  "Accesso al microfono" e "Consenti alle app desktop di accedere al microfono".
+- Pannello di controllo audio > Registrazione > scheda USB della radio >
+  Proprieta' > Avanzate: togli "Consenti alle applicazioni di assumere il
+  controllo esclusivo" se un altro programma la blocca.
+- Gli errori vengono scritti in %APPDATA%\DeepCW\cw-decoder.log
+
+Tutto gira in locale; la rete serve solo per il programma di log.
+
+Crediti
+DeepCW   https://github.com/e04/web-deep-cw-decoder  (MIT, (c) 2026 e04)
+HamNoise https://github.com/e04/HamNoise             (MIT, (c) 2026 e04)
